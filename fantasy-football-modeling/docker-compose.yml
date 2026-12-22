@@ -1,0 +1,16 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: fantasy
+      MYSQL_USER: ff
+      MYSQL_PASSWORD: ff          # local development only
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    ports: ["127.0.0.1:3306:3306"]
+    volumes: ["mysql_data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-uff", "-pff"]
+      interval: 5s
+      retries: 20
+volumes:
+  mysql_data:
